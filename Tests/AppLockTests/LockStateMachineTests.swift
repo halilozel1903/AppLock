@@ -22,13 +22,19 @@ struct LockStateMachineTests {
 
     @Test func launchLocks() {
         var machine = LockStateMachine()
-        #expect(machine.handle(.launched, policy: makePolicy()))
+        do {
+            let changed = machine.handle(.launched, policy: makePolicy())
+            #expect(changed)
+        }
         #expect(machine.isLocked)
     }
 
     @Test func launchDoesNotLockWhenTurnedOffInPolicy() {
         var machine = LockStateMachine()
-        #expect(!machine.handle(.launched, policy: makePolicy(locksOnLaunch: false)))
+        do {
+            let changed = machine.handle(.launched, policy: makePolicy(locksOnLaunch: false))
+            #expect(!changed)
+        }
         #expect(!machine.isLocked)
     }
 
@@ -52,7 +58,10 @@ struct LockStateMachineTests {
         let policy = makePolicy(grace: 0)
         machine.handle(.willResignActive, policy: policy)
         #expect(!machine.isLocked)
-        #expect(machine.handle(.didEnterBackground(start), policy: policy))
+        do {
+            let changed = machine.handle(.didEnterBackground(start), policy: policy)
+            #expect(changed)
+        }
         #expect(machine.isLocked)
     }
 
@@ -70,7 +79,10 @@ struct LockStateMachineTests {
         let policy = makePolicy(grace: 60)
         machine.handle(.didEnterBackground(start), policy: policy)
         #expect(!machine.isLocked)
-        #expect(machine.handle(.didBecomeActive(start.addingTimeInterval(seconds)), policy: policy))
+        do {
+            let changed = machine.handle(.didBecomeActive(start.addingTimeInterval(seconds)), policy: policy)
+            #expect(changed)
+        }
         #expect(machine.isLocked)
     }
 
@@ -125,8 +137,12 @@ struct LockStateMachineTests {
     @Test func lockRequestAndUnlock() {
         var machine = LockStateMachine()
         let policy = makePolicy()
-        #expect(machine.handle(.lockRequested, policy: policy))
-        #expect(!machine.handle(.lockRequested, policy: policy), "Already locked")
+        do {
+            let changed = machine.handle(.lockRequested, policy: policy)
+            #expect(changed)
+        }
+        let lockedAgain = machine.handle(.lockRequested, policy: policy)
+        #expect(!lockedAgain, "Already locked")
         machine.handle(.unlocked, policy: policy)
         #expect(!machine.isLocked)
     }
