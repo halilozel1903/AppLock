@@ -4,14 +4,14 @@
 
 <p align="center">
   <a href="https://github.com/halilozel1903/AppLock/actions/workflows/ci.yml"><img src="https://github.com/halilozel1903/AppLock/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <img src="https://img.shields.io/badge/Swift-6.2-F05138?logo=swift&logoColor=white" alt="Swift 6.2">
+  <img src="https://img.shields.io/badge/Swift-6.2%2B-F05138?logo=swift&logoColor=white" alt="Swift 6.2 or newer">
   <img src="https://img.shields.io/badge/iOS-17%2B%20%C2%B7%20Liquid%20Glass%20on%2026-000000?logo=apple" alt="iOS 17+">
   <img src="https://img.shields.io/badge/macOS-14%2B-000000?logo=apple" alt="macOS 14+">
   <img src="https://img.shields.io/badge/SPM-compatible-brightgreen" alt="Swift Package Manager">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License"></a>
 </p>
 
-**AppLock** puts a Face ID / Touch ID lock screen in front of your SwiftUI app. It locks when the app goes to the background (after a grace period you choose), unlocks with biometrics or the device passcode, offers an optional in-app **PIN pad** with retry limits, and hides your content in the app switcher. The lock screen uses **Liquid Glass** on iOS 26.
+**AppLock** puts a Face ID / Touch ID lock screen in front of your SwiftUI app. It locks when the app goes to the background (after a grace period you choose), unlocks with biometrics or the device passcode, offers an optional in-app **PIN pad** with retry limits, and hides your content in the app switcher. The lock screen uses **Liquid Glass** on iOS 26+.
 
 One observable controller, one modifier:
 
@@ -24,7 +24,7 @@ ContentView()
 
 ## Screenshots
 
-Captured from the example app (a small notes vault) on an iOS 26 simulator by CI.
+Captured from the example app (a small notes vault) on an iOS 27 simulator by CI.
 
 | | Lock screen | PIN pad |
 | :---: | :---: | :---: |
@@ -39,7 +39,7 @@ Captured from the example app (a small notes vault) on an iOS 26 simulator by CI
 - 🔢 **In-app PIN pad** (4 to 6 digits). The PIN is stored as a salted SHA-256 hash in the Keychain, never in plain text. Simple PINs like `1111` or `1234` are rejected.
 - 🚫 **Retry limits**: five wrong PINs lock the pad for 30 seconds, then 1, 5, 15 and 60 minutes. The counter survives relaunches.
 - 🙈 **App switcher privacy**: the content is blurred (or covered) whenever the app is inactive.
-- 🧊 **Liquid Glass** keys and buttons on iOS 26 / macOS 26, materials on iOS 17 to 18.
+- 🧊 **Liquid Glass** keys and buttons on iOS 26+ / macOS 26+, materials on iOS 17 to 18.
 - 🧠 **Pure, tested logic**: the lock policy state machine, PIN validation and hashing and the lockout backoff are value types with an injectable clock, covered by Swift Testing.
 - 🧪 **Injectable everything**: `Authenticator` for Face ID, `SecretStore` for the Keychain, a closure for the clock.
 - 🧵 **Swift 6 strict concurrency**, `@Observable`, zero dependencies.
@@ -56,7 +56,7 @@ or in `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/halilozel1903/AppLock", from: "1.0.0")
+    .package(url: "https://github.com/halilozel1903/AppLock", from: "1.1.0")
 ]
 ```
 
@@ -194,7 +194,7 @@ let controller = AppLockController(
 
 ## How it looks on each OS
 
-| | iOS 26 / macOS 26 | iOS 17 – 18 / macOS 14 – 15 |
+| | iOS 26+ / macOS 26+ | iOS 17 – 18 / macOS 14 – 15 |
 | --- | --- | --- |
 | Keys and Face ID circle | Interactive `glassEffect` | `.ultraThinMaterial` / `.thinMaterial` |
 | Buttons | `.glassProminent` and `.glass` | `.borderedProminent` and `.bordered` |
@@ -215,7 +215,7 @@ In the simulator, enable **Features › Face ID › Enrolled**, then use **Match
 
 ## Requirements
 
-- Xcode 26 or later (Swift 6.2 toolchain)
+- Xcode 26 or later (Swift 6.2 or newer); built and tested with Xcode 27 and Swift 6.4
 - iOS 17+ / macOS 14+ (Liquid Glass automatically on 26+)
 
 ## Contributing
